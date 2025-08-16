@@ -1,0 +1,49 @@
+#include <iostream>
+#include <iomanip>  // For setting precision
+using namespace std;
+
+int main() {
+    double num1, num2;
+    char operation;
+    char continueCalc = 'y';
+
+    while (continueCalc == 'y' || continueCalc == 'Y') {
+        // User input for two numbers
+        cout << "Enter first number: ";
+        cin >> num1;
+        cout << "Enter second number: ";
+        cin >> num2;
+
+        // Choose operation
+        cout << "Enter an operator (+, -, *, /): ";
+        cin >> operation;
+
+        // Perform the operation based on the user's choice
+        switch (operation) {
+            case '+':
+                cout << "The result of " << num1 << " + " << num2 << " is: " << num1 + num2 << endl;
+                break;
+            case '-':
+                cout << "The result of " << num1 << " - " << num2 << " is: " << num1 - num2 << endl;
+                break;
+            case '*':
+                cout << "The result of " << num1 << " * " << num2 << " is: " << num1 * num2 << endl;
+                break;
+            case '/':
+                if (num2 != 0) {
+                    cout << "The result of " << num1 << " / " << num2 << " is: " << num1 / num2 << endl;
+                } else {
+                    cout << "Error: Division by zero is not allowed!" << endl;
+                }
+                break;
+            default:
+                cout << "Invalid operator!" << endl;
+        }
+
+        cin >> continueCalc;
+    }
+
+    cout << "Thank you for using the calculator! Goodbye." << endl;
+
+    return 0;
+}
